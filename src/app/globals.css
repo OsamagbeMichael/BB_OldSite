@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* Three colours: a cool bone page, deep ink type, one cobalt accent. */
+@theme {
+  --color-bone: #eceeea;
+  --color-bone-2: #e1e4df;
+  --color-ink: #0f1724;
+  --color-ink-soft: #4a5262;
+  --color-cobalt: #2340d9;
+  --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-cobalt);
+  color: var(--color-bone);
+}
+
+/* Small uppercase mono labels: the "blueprint" voice. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Hero line reveal on load: each line rises out of its own mask. */
+.line-mask {
+  display: block;
+  width: fit-content; /* so its box hugs the words: the see-through holes use it */
+  margin-inline: auto;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.line-mask > span {
+  display: block;
+  transform: translateY(105%);
+  animation: rise 1.1s var(--ease-out-soft) forwards;
+  animation-delay: calc(0.25s + var(--i, 0) * 0.09s);
+}
+@keyframes rise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Thumbs are 65% size on phones. */
+.thumb {
+  --tw: calc(var(--w) * 0.65px);
+  width: var(--tw);
+}
+@media (min-width: 768px) {
+  .thumb {
+    --tw: calc(var(--w) * 1px);
+  }
+}
+
+/* Hero thumbs fly out of a vanishing point. Hero.tsx writes transform,
+   opacity and z-index on every frame, so CSS only sets the starting state.
+   Scaling grows from the top-left corner, matching the maths in Hero.tsx.
+   Hidden until the script has placed them, so they never flash at 0,0. */
+.thumb {
+  opacity: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+.hero:not([data-ready]) .thumb {
+  visibility: hidden;
+}
+
+/* Chapter: the photo starts as a small framed card on the bone page and
+   opens to full bleed as the section scrolls in. --p goes 0 -> 1. */
+.chapter-frame {
+  clip-path: inset(
+    calc((1 - var(--p, 0)) * 26%) calc((1 - var(--p, 0)) * 32%)
+      calc((1 - var(--p, 0)) * 26%) calc((1 - var(--p, 0)) * 32%)
+      round calc((1 - var(--p, 0)) * 10px)
+  );
+}
+.chapter-photo {
+  scale: calc(1.25 - var(--p, 0) * 0.25);
+}
+.chapter-copy {
+  opacity: calc((var(--p, 0) - 0.65) * 3);
+  translate: 0 calc((1 - var(--p, 0)) * 48px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-mask > span {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
