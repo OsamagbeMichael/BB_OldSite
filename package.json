@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/cold-room/progress.test.ts src/lib/cold-room/timeline.test.ts",
-    "test:mine": "node --test src/lib/cold-room/status.test.ts",
+    "test": "node --test src/lib/cold-room/progress.test.ts src/lib/cold-room/timeline.test.ts src/lib/cold-room/status.test.ts",
     "stills": "node scripts/capture-stills.mjs"
   },
   "dependencies": {

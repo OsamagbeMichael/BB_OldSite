@@ -1,14 +1,8 @@
 export type RoomStatus = "OK" | "Alert";
 
-/**
- * YOUR PIECE, Osama.
- *
- * Alert when the room is warmer than -15. Otherwise OK.
- * Careful with negative numbers: which is warmer, -11 or -18?
- *
- * Check yourself: npm run test:mine   (done when it shows 4 passed)
- */
+const LIMIT = -15; // the warmest the room may get, in °C
+
+/** Alert when the room is warmer than the limit. Otherwise OK. */
 export function coldRoomStatus(tempC: number): RoomStatus {
-  void tempC; // delete this line when you write the rule
-  return "OK";
+  return tempC > LIMIT ? "Alert" : "OK";
 }

@@ -6,7 +6,7 @@ This is how the bytes.and.blueprints studio site was made, in the order a freela
 - **Do the steps in order.** Each step says why, then what to do, then gives a **Check**. Don't move on until the check passes.
 - **Type the code, don't paste it.** Typing is slower, but it's how the patterns stick. Paste only the long data lists (photo IDs, copy).
 - **Each step's code is the real code from the finished site**, copied straight from the files. So if you follow along, you get exactly what's at `~/Projects/bb-sites/blueprint-studio`.
-- **If you get stuck,** compare your file with the same file in the finished project. Or ask Claude for one hint.
+- **If you get stuck,** compare your file with the same file in the finished project.
 
 **Time:** about 2 hours for steps 1–3 (design) and about 6–8 hours for steps 4–11 (code), spread over a few days.
 
