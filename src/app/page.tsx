@@ -15,13 +15,13 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Process />
         {chapters.map((c) => (
           <Chapter key={c.n} c={c} total={chapters.length} />
         ))}
         <Studio />
         <SectorIndex />
         <Quote />
-        <Process />
         <Newsletter />
       </main>
       <Footer />

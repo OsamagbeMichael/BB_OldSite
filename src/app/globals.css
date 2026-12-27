@@ -58,28 +58,123 @@ body {
   }
 }
 
-/* Thumbs are 65% size on phones. */
-.thumb {
-  --tw: calc(var(--w) * 0.65px);
-  width: var(--tw);
+/* Hero reels: two rings of photos in real 3D space.
+   On load each ring is a train. --s is how far the train has travelled,
+   counted in photos. Photo i is at --u = s - i: below 0 it is still on the
+   straight track coming at you, above 0 it is on the ring, that many places
+   round. The three numbers are registered so CSS can animate them; their
+   initial values are the finished ring (used for reduced motion). */
+@property --s {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 22;
 }
+@property --soft { /* rounds the corner where the straight meets the ring */
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --level { /* 0 = rings edge-on, 1 = fully tilted */
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+.reels {
+  --intro: 3.6s; /* length of the train arrival */
+  --gap: 4; /* photo widths between cars on the straight */
+  --n: 19; /* photos per ring */
+  --w: 98px; /* photo width */
+  --lift: 21svh; /* how far each ring sits from the headline */
+  --tilt: 13deg; /* 0 = edge-on, more = you see further into the ring */
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--w) * 17); /* smaller = the front rushes closer */
+  /* The first curve ends at the ring's cruising speed, so no jolt. */
+  animation:
+    train var(--intro) cubic-bezier(0.3, 0.25, 0.7, 0.992) both,
+    train-settle var(--intro) ease-in-out both;
+}
+.reel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+.reel-above {
+  --dir: 1;
+  transform: translateY(calc(var(--lift) * -1)) rotateX(calc(var(--tilt) * var(--level)));
+}
+.reel-below {
+  --dir: -1;
+  transform: translateY(var(--lift)) rotateX(calc(var(--tilt) * var(--level) * -1));
+}
+.reel-turn {
+  transform-style: preserve-3d;
+  animation: reel-turn 60s linear var(--intro) infinite; /* waits for the train */
+}
+.reel-below .reel-turn {
+  animation-direction: reverse;
+}
+.reel-frame {
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 3 / 2;
+  translate: -50% -50%;
+  transform-style: preserve-3d;
+  background: var(--color-bone-2); /* shows until the photo has loaded */
+  --u: calc(var(--s) - var(--i));
+  --bend: sqrt(var(--u) * var(--u) + var(--soft));
+  --round: calc((var(--u) + var(--bend)) / 2); /* places round the ring, 0 or more */
+  --back: calc((var(--u) - var(--bend)) / 2); /* cars still to go, 0 or less */
+  opacity: clamp(0, (var(--u) + 19) / 7, 1); /* fades in out of the distance */
+  /* 3.2 widths out leaves a small gap between 19 photos, like film frames. */
+  transform: rotateY(calc(var(--round) * var(--dir) * 360deg / var(--n)))
+    translateZ(calc(var(--w) * (3.2 + var(--back) * var(--gap))));
+}
+/* The back of each photo: a veil you only see once it has turned away. */
+.reel-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-bone);
+  opacity: 0.5;
+  backface-visibility: hidden;
+  transform: rotateY(180deg) translateZ(1px);
+}
+/* Laptops: wider and flatter, so the far side stays clear of the headline. */
 @media (min-width: 768px) {
-  .thumb {
-    --tw: calc(var(--w) * 1px);
+  .reels {
+    --w: min(10.6vw, 15.5svh);
+    --lift: 24.5svh;
+    --tilt: 8.5deg;
   }
 }
-
-/* Hero thumbs fly out of a vanishing point. Hero.tsx writes transform,
-   opacity and z-index on every frame, so CSS only sets the starting state.
-   Scaling grows from the top-left corner, matching the maths in Hero.tsx.
-   Hidden until the script has placed them, so they never flash at 0,0. */
-.thumb {
-  opacity: 0;
-  transform-origin: 0 0;
-  will-change: transform, opacity;
+@keyframes reel-turn {
+  to {
+    transform: rotateY(360deg);
+  }
 }
-.hero:not([data-ready]) .thumb {
-  visibility: hidden;
+@keyframes train {
+  from {
+    --s: -18;
+  }
+  to {
+    --s: 22;
+  }
+}
+/* A close-up lens for the rush, easing back to the calm one as rings form. */
+@keyframes train-settle {
+  0%,
+  35% {
+    --soft: 1;
+    --level: 0;
+    perspective: calc(var(--w) * 9);
+  }
+  100% {
+    --soft: 0;
+    --level: 1;
+    perspective: calc(var(--w) * 17);
+  }
 }
 
 /* Chapter: the photo starts as a small framed card on the bone page and
@@ -99,7 +194,174 @@ body {
   translate: 0 calc((1 - var(--p, 0)) * 48px);
 }
 
+/* Process: with reduced motion on, this is all there is: three stills. */
+.process-wrap {
+  padding-block: 7rem;
+}
+.process-steps {
+  display: grid;
+  gap: 3rem 1.5rem;
+}
+.process-still,
+.process-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+.process-stage {
+  display: none;
+}
+.process-text {
+  margin-top: 1rem;
+  max-width: 24rem;
+}
+.process-text p {
+  margin-top: 0.25rem;
+  color: var(--color-ink-soft);
+  transition: color 0.3s var(--ease-out-soft);
+}
+.process-readout {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+}
+.process-readout .label {
+  font-size: 13px;
+  text-transform: none;
+}
+.process-temp {
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.process-note {
+  margin-top: 2rem;
+}
+@media (min-width: 768px) {
+  .process-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* The section holds still for three screens of scrolling. The pictures share
+   one spot and the 3D is laid over them. Phones: room on top, the current
+   step's words below. This query must match HELD in ProcessStage.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+  .process-wrap {
+    height: 400svh;
+    padding-block: 0;
+  }
+  .process-hold {
+    --floor: 62svh; /* phones: where the picture ends and the words begin */
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .process-still,
+  .process-stage {
+    position: absolute;
+    top: var(--floor);
+    left: 50%;
+    width: min(100%, 64svh);
+    translate: -50% -100%;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out-soft);
+  }
+  .process-stage {
+    display: block;
+  }
+  .process-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .process-text {
+    position: absolute;
+    top: calc(var(--floor) + 1.5rem);
+    left: 0;
+    margin-top: 0;
+    opacity: 0;
+    color: var(--color-ink-soft);
+    transition:
+      color 0.3s var(--ease-out-soft),
+      opacity 0.3s var(--ease-out-soft);
+  }
+  .process-wrap[data-step="0"] .process-step:nth-child(1) :is(.process-still, .process-text),
+  .process-wrap[data-step="1"] .process-step:nth-child(2) :is(.process-still, .process-text),
+  .process-wrap[data-step="2"] .process-step:nth-child(3) :is(.process-still, .process-text),
+  .process-wrap[data-3d="ready"] .process-stage {
+    opacity: 1;
+  }
+  .process-wrap[data-3d="ready"][data-step] .process-step .process-still {
+    opacity: 0;
+  }
+  .process-wrap[data-step="0"] .process-step:nth-child(1) :is(.process-text, .process-text p),
+  .process-wrap[data-step="1"] .process-step:nth-child(2) :is(.process-text, .process-text p),
+  .process-wrap[data-step="2"] .process-step:nth-child(3) :is(.process-text, .process-text p) {
+    color: var(--color-ink);
+  }
+  .process-note {
+    position: absolute;
+    right: 0;
+    bottom: 2rem;
+    margin: 0;
+  }
+}
+
+/* A phone on its side: words left, room right. */
+@media (prefers-reduced-motion: no-preference) and (orientation: landscape) and (max-width: 1023.98px) {
+  .process-still,
+  .process-stage {
+    top: 50%;
+    left: auto;
+    right: 0;
+    width: min(55%, 90svh);
+    translate: 0 -50%;
+  }
+  .process-text {
+    top: 50%;
+    width: 38%;
+    translate: 0 -50%;
+  }
+  .process-note {
+    bottom: 1rem;
+  }
+}
+
+/* Wide screens: all three steps listed on the left, room on the right. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  .process-hold {
+    display: grid;
+    align-items: center;
+  }
+  .process-steps {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: 30%;
+  }
+  .process-still,
+  .process-stage {
+    top: 50%;
+    left: auto;
+    right: 0;
+    width: min(62%, 104svh);
+    translate: 0 -50%;
+  }
+  .process-text {
+    position: static;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .reels,
+  .reel-turn {
+    animation: none;
+  }
   .line-mask > span {
     animation: none;
     transform: none;

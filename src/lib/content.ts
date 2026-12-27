@@ -11,32 +11,28 @@ export const nav = [
   { label: "Journal", href: "#journal" },
 ];
 
-// Photos that fly out of the hero's vanishing point. Only id, w (base width
-// in px) and alt are used now; x, y, s and d are left over from the bouncing
-// version and can be deleted.
+// The 19 photos on both hero reels. If you add or remove one, change --n in
+// globals.css to match.
 export const heroThumbs = [
-  // Top band: shows on every screen.
-  { id: "1586528116311-ad8dd3c8310d", x: 5, y: 9, w: 96, s: 0.55, d: 0.6, alt: "Warehouse aisles" },
-  { id: "1625246333195-78d9c38ad449", x: 21, y: 22, w: 64, s: 0.3, d: 0.3, alt: "Young maize plants" },
-  { id: "1501785888041-af3ef285b470", x: 32, y: 5, w: 56, s: 0.65, d: 0.4, alt: "Boat on a mountain lake" },
-  { id: "1497435334941-8c899ee9e8e9", x: 45, y: 17, w: 72, s: 0.45, d: 0.5, alt: "Solar farm from above" },
-  { id: "1449824913935-59a10b8d2000", x: 59, y: 5, w: 52, s: 0.25, d: 0.3, alt: "City street" },
-  { id: "1542314831-068cd1dbfeeb", x: 69, y: 24, w: 68, s: 0.5, d: 0.6, alt: "Hotel pool at night" },
-  { id: "1558494949-ef010cbdcc31", x: 82, y: 8, w: 88, s: 0.7, d: 0.8, alt: "Server rack cabling" },
-  { id: "1530026405186-ed1f139313f8", x: 93, y: 27, w: 48, s: 0.35, d: 0.4, alt: "Anatomy model" },
-  // Middle sides: big screens only, so they never sit on the headline.
-  { id: "1581091226825-a6a2a5aee158", x: 4, y: 44, w: 68, s: 0.4, d: 0.5, alt: "Engineer at a workstation" },
-  { id: "1461749280684-dccba630e2f6", x: 13, y: 58, w: 52, s: 0.6, d: 0.7, alt: "Code on a screen" },
-  { id: "1523348837708-15d4a09cfac2", x: 87, y: 42, w: 70, s: 0.35, d: 0.4, alt: "Seedlings in pots" },
-  { id: "1509391366360-2e959784a276", x: 79, y: 58, w: 56, s: 0.55, d: 0.6, alt: "Solar panels under a cloudy sky" },
-  // Bottom band: shows on every screen.
-  { id: "1551288049-bebda4e38f71", x: 7, y: 74, w: 92, s: 0.5, d: 0.6, alt: "Analytics dashboard" },
-  { id: "1416879595882-3373a0480b5b", x: 23, y: 85, w: 56, s: 0.3, d: 0.3, alt: "Trowel in soil" },
-  { id: "1520607162513-77705c0f0d4a", x: 35, y: 71, w: 48, s: 0.2, d: 0.2, alt: "Hands over a laptop" },
-  { id: "1581092160562-40aa08e78837", x: 48, y: 83, w: 60, s: 0.45, d: 0.3, alt: "Drawing plans" },
-  { id: "1566073771259-6a8506099945", x: 61, y: 72, w: 64, s: 0.6, d: 0.5, alt: "Resort pool deck" },
-  { id: "1578575437130-527eed3abbec", x: 74, y: 84, w: 104, s: 0.65, d: 0.7, alt: "Container ship at port cranes" },
-  { id: "1576091160399-112ba8d25d1d", x: 90, y: 71, w: 58, s: 0.4, d: 0.5, alt: "Doctor holding a phone" },
+  { id: "1586528116311-ad8dd3c8310d", alt: "Warehouse aisles" },
+  { id: "1625246333195-78d9c38ad449", alt: "Young maize plants" },
+  { id: "1501785888041-af3ef285b470", alt: "Boat on a mountain lake" },
+  { id: "1497435334941-8c899ee9e8e9", alt: "Solar farm from above" },
+  { id: "1449824913935-59a10b8d2000", alt: "City street" },
+  { id: "1542314831-068cd1dbfeeb", alt: "Hotel pool at night" },
+  { id: "1558494949-ef010cbdcc31", alt: "Server rack cabling" },
+  { id: "1530026405186-ed1f139313f8", alt: "Anatomy model" },
+  { id: "1581091226825-a6a2a5aee158", alt: "Engineer at a workstation" },
+  { id: "1461749280684-dccba630e2f6", alt: "Code on a screen" },
+  { id: "1523348837708-15d4a09cfac2", alt: "Seedlings in pots" },
+  { id: "1509391366360-2e959784a276", alt: "Solar panels under a cloudy sky" },
+  { id: "1551288049-bebda4e38f71", alt: "Analytics dashboard" },
+  { id: "1416879595882-3373a0480b5b", alt: "Trowel in soil" },
+  { id: "1520607162513-77705c0f0d4a", alt: "Hands over a laptop" },
+  { id: "1581092160562-40aa08e78837", alt: "Drawing plans" },
+  { id: "1566073771259-6a8506099945", alt: "Resort pool deck" },
+  { id: "1578575437130-527eed3abbec", alt: "Container ship at port cranes" },
+  { id: "1576091160399-112ba8d25d1d", alt: "Doctor holding a phone" },
 ];
 
 export type Chapter = {
@@ -143,16 +139,19 @@ export const process = [
   {
     step: "Blueprint",
     text: "Mapping the problem in plain words: who loses time, where, and what it costs.",
-    photo: "1581092160562-40aa08e78837",
+    still: "/process/blueprint.webp",
+    alt: "Line drawing of a cold room with its sizes marked",
   },
   {
     step: "Build",
     text: "Writing the software, tested on the slow phones and weak signal it will meet.",
-    photo: "1461749280684-dccba630e2f6",
+    still: "/process/build.webp",
+    alt: "The same cold room half built, panels sliding into place",
   },
   {
     step: "Run",
     text: "Shipping it to the cloud and watching it until it runs without us.",
-    photo: "1558494949-ef010cbdcc31",
+    still: "/process/run.webp",
+    alt: "The finished cold room with its door standing open",
   },
 ];

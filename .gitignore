@@ -40,5 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# claude code local files
+# local tool settings
 .claude/
+
+# private planning notes
+docs/superpowers/
